@@ -24,7 +24,7 @@ jobs:
         run: |
           npm install -g npm@^11.5.1
           npm --version
-      # npm 11 (Node 24) rejects prereleases without an explicit tag, and publishConfig.tag is "latest"
+      # npm 11 (Node 24) rejects prereleases without an explicit tag; the dist-tag is derived from the version below
       - name: Publish
         run: |
           VERSION="$(node -p "require('./package.json').version")"
